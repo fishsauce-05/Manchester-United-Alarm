@@ -2,18 +2,27 @@ import json
 import re
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
-from curl_cffi import requests as cffi_requests
 from playwright.sync_api import sync_playwright
 
-URL = "https://www.manutd.com/en/matches/mens-team/fixtures"
+HOME_URL = "https://www.manutd.com/en"
+FIXTURES_URL = "https://www.manutd.com/en/matches/mens-team/fixtures"
 ALARM_BEFORE_MINUTES = 15
 VN_TZ = ZoneInfo("Asia/Ho_Chi_Minh")
 DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 
 
-def parse_rsc_text(text: str) -> dict:
+def extract_rsc_from_html(html: str) -> dict:
+    """Tái tạo lại luồng dữ liệu RSC từ các thẻ script self.__next_f.push của Next.js."""
+    chunks = []
+    for m in re.finditer(r'self\.__next_f\.push\(\[1,("(?:\\.|[^"\\])*")\]\)', html):
+        try:
+            chunks.append(json.loads(m.group(1)))
+        except json.JSONDecodeError:
+            pass
+
+    full_rsc = "".join(chunks)
     rows = {}
-    for line in text.splitlines():
+    for line in full_rsc.splitlines():
         m = re.match(r"^([0-9a-fA-F]+):(.*)$", line)
         if not m:
             continue
@@ -24,52 +33,43 @@ def parse_rsc_text(text: str) -> dict:
     return rows
 
 
-def load_rsc(url: str) -> dict:
-    headers = {
-        "rsc": "1",
-        "Accept": "text/x-component, */*",
-        "Accept-Language": "en-US,en;q=0.9",
-        "Referer": "https://www.manutd.com/en",
-    }
-
-    # Lớp 1: Thử giả lập TLS của Chrome bằng curl_cffi (nhanh)
-    try:
-        resp = cffi_requests.get(url + "?_rsc=1", headers=headers, impersonate="chrome", timeout=20)
-        if resp.status_code == 200 and "fixtures-results__section" in resp.text:
-            print("Tai du lieu thanh cong bang curl_cffi.")
-            return parse_rsc_text(resp.text)
-    except Exception as e:
-        print(f"curl_cffi chua qua duoc tuong lua ({e}), chuyen sang Playwright...")
-
-    # Lớp 2: Dùng trình duyệt Chromium thật để vượt kiểm tra JS của tường lửa
+def load_rsc_via_browser() -> dict:
     with sync_playwright() as p:
         browser = p.chromium.launch(
-            headless=True,
-            args=["--disable-blink-features=AutomationControlled"],
+            headless=False,  # Chạy chế độ có giao diện trên màn hình ảo Xvfb để qua mặt Akamai
+            args=[
+                "--disable-blink-features=AutomationControlled",
+                "--no-sandbox",
+                "--disable-dev-shm-usage",
+            ],
         )
         context = browser.new_context(
+            viewport={"width": 1920, "height": 1080},
             user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             locale="en-US",
+            timezone_id="Europe/London",
         )
-        page = context.new_page()
-        page.goto(url, wait_until="domcontentloaded", timeout=60000)
-        page.wait_for_timeout(4000)  # Đợi tường lửa cấp cookie phiên làm việc
+        # Ẩn dấu vết điều khiển tự động của trình duyệt
+        context.add_init_script(
+            "Object.defineProperty(navigator, 'webdriver', {get: () => undefined});"
+        )
 
-        rsc_text = page.evaluate(
-            """async () => {
-                const res = await fetch('/en/matches/mens-team/fixtures?_rsc=1', {
-                    headers: {
-                        'rsc': '1',
-                        'Accept': 'text/x-component, */*'
-                    }
-                });
-                if (!res.ok) throw new Error('HTTP ' + res.status);
-                return await res.text();
-            }"""
-        )
+        page = context.new_page()
+
+        # 1. Vào trang chủ trước để tường lửa Akamai cấp cookie _abck hợp lệ
+        page.goto(HOME_URL, wait_until="domcontentloaded", timeout=60000)
+        page.wait_for_timeout(4000)
+
+        # 2. Điều hướng sang trang lịch thi đấu
+        page.goto(FIXTURES_URL, wait_until="domcontentloaded", timeout=60000)
+        page.wait_for_selector('[data-testid="fixtures-results__section"]', timeout=30000)
+        html = page.content()
         browser.close()
-        print("Tai du lieu thanh cong bang Playwright.")
-        return parse_rsc_text(rsc_text)
+
+        if "Access Denied" in html:
+            raise RuntimeError("IP may chu GitHub Actions dang bi Akamai chan.")
+
+        return extract_rsc_from_html(html)
 
 
 def walk(node):
@@ -129,8 +129,9 @@ def parse_fixtures(rows: dict) -> list:
 
 
 def main():
-    rows = load_rsc(URL)
+    rows = load_rsc_via_browser()
     fixtures = parse_fixtures(rows)
+    print(f"Da cao thanh cong {len(fixtures)} tran dau tu manutd.com.")
 
     now_vn = datetime.now(VN_TZ)
     in_7_days = now_vn + timedelta(days=7)
