@@ -22,11 +22,11 @@ jobs:
 
       - name: Install dependencies
         run: |
-          pip install curl_cffi playwright
+          pip install playwright
           playwright install --with-deps chromium
 
       - name: Run crawler
-        run: python crawl.py
+        run: xvfb-run -a python crawl.py
 
       - name: Commit and push results
         run: |
