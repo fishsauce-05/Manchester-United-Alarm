@@ -1,0 +1,35 @@
+name: Crawl MU Fixtures
+
+on:
+  schedule:
+    # Chạy lúc 04:00 UTC sáng Thứ Hai hàng tuần (= 11:00 trưa giờ Việt Nam)
+    - cron: "0 4 * * 1"
+  workflow_dispatch: # Cho phép bấm chạy thủ công bất cứ lúc nào để test
+
+permissions:
+  contents: write
+
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run crawler
+        run: python crawl.py
+
+      - name: Commit and push results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add fixtures.json alarms.txt
+          if [[ -n $(git status --porcelain) ]]; then
+            git commit -m "Update MU weekly alarms"
+            git push
+          fi
