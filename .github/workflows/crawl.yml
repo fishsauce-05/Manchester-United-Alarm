@@ -2,7 +2,7 @@ name: Crawl MU Fixtures
 
 on:
   schedule:
-    - cron: "0 4 * * 1" # 11:00 trưa Thứ Hai hàng tuần (giờ VN)
+    - cron: "0 23 * * 0" # 06:00 sáng Thứ Hai hàng tuần (giờ VN)
   workflow_dispatch:
 
 permissions:
