@@ -2,7 +2,7 @@ name: Crawl MU Fixtures
 
 on:
   schedule:
-    - cron: "0 4 * * 1"
+    - cron: "0 4 * * 1" # 11:00 trưa Thứ Hai hàng tuần (giờ VN)
   workflow_dispatch:
 
 permissions:
@@ -20,19 +20,14 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install dependencies
-        run: |
-          pip install playwright
-          playwright install --with-deps chromium
-
       - name: Run crawler
-        run: xvfb-run -a python crawl.py
+        run: python crawl.py
 
       - name: Commit and push results
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add fixtures.json alarms.txt
+          git add alarms.txt
           if [[ -n $(git status --porcelain) ]]; then
             git commit -m "Update MU weekly alarms"
             git push
