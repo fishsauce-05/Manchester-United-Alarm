@@ -4,7 +4,7 @@ from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
 ICS_URL = "https://www.manutd.com/en/Manchester_United.ics"
-ALARM_BEFORE_MINUTES = 15
+ALARM_BEFORE_MINUTES = 5
 VN_TZ = ZoneInfo("Asia/Ho_Chi_Minh")
 DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 
@@ -59,15 +59,17 @@ def main():
     print(f"Da doc thanh cong {len(events)} su kien tu file .ics.")
 
     now_vn = datetime.now(VN_TZ)
-    in_7_days = now_vn + timedelta(days=7)
+    current_week = now_vn.isocalendar()[:2]  # (Năm, Số tuần tính từ Thứ Hai -> Chủ Nhật)
     alarm_lines = []
 
     for ev in sorted(events, key=lambda x: x["match_vn"]):
         match_vn = ev["match_vn"]
-        if not (now_vn < match_vn <= in_7_days):
+        alarm_vn = match_vn - timedelta(minutes=ALARM_BEFORE_MINUTES)
+
+        # Bỏ qua trận đã qua và chỉ lấy các báo thức thuộc tuần hiện tại (Thứ 2 - Chủ Nhật)
+        if alarm_vn <= now_vn or alarm_vn.isocalendar()[:2] != current_week:
             continue
 
-        alarm_vn = match_vn - timedelta(minutes=ALARM_BEFORE_MINUTES)
         hh_mm = alarm_vn.strftime("%H:%M")
         day_str = DAYS[alarm_vn.weekday()]
         alarm_lines.append(f"{hh_mm}|{day_str}|[MU] {ev['title']}")
