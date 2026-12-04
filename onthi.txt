@@ -1,0 +1,60 @@
+2026-12-04 16:00|[Mobile TL] Rà soát app, fix bug & quay video demo|16:00-18:00 - Giai đoạn 1: Đóng gói tiểu luận
+2026-12-04 19:30|[Hệ điều hành] Ôn C1-2 & Lập lịch CPU (5 bài tập)|19:30-22:00 - FCFS, SJF, SRTF, RR, Priority
+2026-12-05 08:30|[Học máy TL] Chốt pipeline, bảng metrics & biểu đồ|08:30-11:30 - Accuracy, F1, RMSE
+2026-12-05 14:00|[Mobile TL] Hoàn thiện 100% báo cáo & kịch bản hỏi đáp|14:00-17:00 - Kiến trúc, luồng màn hình, CSDL
+2026-12-05 19:30|[Hệ điều hành] Ôn Đồng bộ tiến trình & Banker|19:30-21:30 - Semaphore, Mutex, Deadlock
+2026-12-06 08:30|[Học máy TL] Viết hoàn chỉnh báo cáo & cơ sở toán học|08:30-11:30 - Chuẩn bị vấn đáp
+2026-12-06 14:00|[PTTK HTTT TL] Đồng bộ sơ đồ UML & ERD|14:00-17:30 - Use Case, Activity, Sequence, Class
+2026-12-06 19:30|[Hệ điều hành] Ôn Phân trang & thay thế trang|19:30-21:30 - FIFO, LRU, OPT, địa chỉ vật lý
+2026-12-07 08:30|[PTTK HTTT TL] Hoàn thiện 100% báo cáo & câu hỏi phản biện|08:30-11:30 - Kiểm tra lỗi trình bày
+2026-12-07 14:00|[Hệ điều hành] Ôn Quản lý đĩa, File & giải 2 đề cũ|14:00-17:00 - FCFS, SSTF, SCAN, FAT, Inode
+2026-12-07 19:30|[Tư tưởng HCM] Đọc lướt C1-3 (từ khóa & mốc thời gian)|19:30-21:00 - Mục tiêu 7-8đ, không học lan man
+2026-12-08 08:30|[Hệ điều hành] Luyện đề tự luận bấm giờ + tờ A4 công thức|08:30-11:30 - Bấm giờ 60-75 phút
+2026-12-08 14:00|[Học máy TL] Chạy thử full code & soạn 15 câu vấn đáp|14:00-16:30 - Kiểm tra overfitting, tham số
+2026-12-08 19:30|[Tư tưởng HCM] Đọc lướt C4-6 & làm 100 câu trắc nghiệm|19:30-21:30 - Quen cấu trúc đề
+2026-12-09 08:30|[Mobile TL] Xuất PDF báo cáo & test chạy app ổn định|08:30-11:30 - Khóa sổ 100% tiểu luận Mobile
+2026-12-09 14:00|[Hệ điều hành] Làm thêm 2 đề tự luận nâng cao|14:00-17:00 - Tập trung Phân trang + Banker
+2026-12-09 19:30|[Tư tưởng HCM] Cày tiếp 150 câu ngân hàng trắc nghiệm|19:30-21:30 - Note lại các câu dễ nhầm
+2026-12-10 08:30|[Tư tưởng HCM] Luyện 200 câu trắc nghiệm tổng hợp|08:30-11:30 - Ghi nhớ từ khóa đạt chắc 7.5-8đ
+2026-12-10 14:00|[Hệ điều hành] Ôn lý thuyết ngắn gọn ăn trọn điểm|14:00-17:00 - Tiến trình/luồng, deadlock, ngắt
+2026-12-10 19:30|[Tư tưởng HCM] Làm 2 đề thi thử bấm giờ (>75%)|19:30-21:30 - Nước rút trắc nghiệm
+2026-12-11 08:30|[Tư tưởng HCM] Xem lại toàn bộ câu sai & mẹo loại trừ|08:30-11:30 - Trước giờ G
+2026-12-11 14:00|[Mobile TL] Chạy thử kịch bản demo 10 phút|14:00-17:00 - Chuẩn bị giải thích code
+2026-12-11 19:30|[Tư tưởng HCM] Đọc nhẹ tờ từ khóa & ngủ sớm|19:30-21:00 - Ngủ trước 22:30
+2026-12-12 09:00|🚨 THI (10:00): Tư tưởng Hồ Chí Minh - Phòng 611-A3|Trắc nghiệm (BAS1122) - Nhắc trước 1 tiếng
+2026-12-12 14:30|[Mobile TL] Tổng duyệt lần cuối báo cáo, slide & thiết bị|14:30-17:30 - Sẵn sàng cho sáng mai
+2026-12-12 19:30|[Hệ điều hành] Làm nhanh 1 đề tự luận giữ phong độ|19:30-21:30 - Chuẩn bị cho 15/12
+2026-12-13 09:00|🚨 THI (10:00): Lập trình Mobile - Phòng 609-A3|Tiểu luận (INT1449_CLC) - Nhắc trước 1 tiếng
+2026-12-13 14:00|[Hệ điều hành] Dồn lực giải lại toàn bộ dạng bài tập|14:00-17:30 - CPU, Banker, Phân trang + lý thuyết
+2026-12-13 19:30|[Học máy TL] Kiểm tra file báo cáo, code & slide|19:30-21:30 - Ôn câu hỏi lý thuyết liên quan
+2026-12-14 08:30|[Hệ điều hành] Tổng ôn cuối: làm 2 đề tự luận chuẩn|08:30-11:30 - Chú ý bước trình bày
+2026-12-14 14:00|[Học máy TL] Tập trình bày kết quả & so sánh mô hình|14:00-17:00 - Chuẩn bị laptop/file đầy đủ
+2026-12-14 19:30|[Hệ điều hành] Xem lại tờ A4 công thức & ngủ sớm|19:30-21:00 - Giữ sức cho ngày thi kép 15/12
+2026-12-15 07:00|🚨 THI (08:00): Học máy (Machine Learning)|Tiểu luận (INT14121_CLC) - Nhắc trước 1 tiếng
+2026-12-15 14:30|🚨 THI (15:30): Hệ điều hành - Phòng 501-A2|Tự luận (INT1319_CLC) - Nhắc trước 1 tiếng
+2026-12-16 09:00|[PTTK HTTT TL] Rà soát tính nhất quán biểu đồ UML|09:00-11:30 - Use Case, Sequence, Class
+2026-12-16 14:00|[PTTK HTTT TL] Tập giải thích luồng nghiệp vụ & CSDL|14:00-17:00 - Kiến trúc hệ thống
+2026-12-16 19:30|[Xử lý ảnh] Tải sẵn slide, đề cương & đề các năm|19:30-21:00 - Chuẩn bị cho giai đoạn 3
+2026-12-17 09:00|[PTTK HTTT TL] Đọc lại báo cáo & chuẩn bị file/bản in|09:00-11:00 - Kiểm tra yêu cầu giảng viên
+2026-12-17 14:30|🚨 THI (15:30): PTTK HTTT - Phòng 511-A3|Tiểu luận (INT1342_CLC) - Nhắc trước 1 tiếng
+2026-12-18 08:30|[Xử lý ảnh] Ôn C1-2: Biến đổi điểm & Histogram|08:30-11:30 - Biểu diễn ảnh số, cân bằng lược đồ xám
+2026-12-18 14:00|[Xử lý ảnh] Luyện tính ma trận Histogram & tích chập|14:00-17:30 - Convolution, Correlation thủ công
+2026-12-19 08:30|[Xử lý ảnh] Ôn Lọc không gian (Sobel, Prewitt, Laplacian)|08:30-11:30 - Lọc trung bình, trung vị khử nhiễu
+2026-12-19 14:00|[Xử lý ảnh] Ôn Xử lý hình thái học trên ảnh nhị phân|14:00-17:30 - Co, Giãn, Mở, Đóng
+2026-12-20 08:30|[Xử lý ảnh] Ôn Phân đoạn (Otsu, Canny) & Nén (Huffman, RLE)|08:30-11:30 - Lý thuyết + bài tập
+2026-12-20 14:00|[Xử lý ảnh] Giải trọn bộ 3 đề tự luận các kỳ trước|14:00-17:30 - Chú ý xử lý biên ma trận
+2026-12-21 08:30|[Xử lý ảnh] Làm 2 đề thi thử bấm giờ chuẩn|08:30-11:30 - Đối chiếu từng bước tính ma trận
+2026-12-21 14:00|[Xử lý ảnh] Tổng hợp công thức & kernel ra 2 mặt A4|14:00-17:00 - Hệ thống hóa toàn bộ môn
+2026-12-21 19:30|[Xử lý ảnh] Đọc nhẹ tờ tóm tắt, kiểm tra máy tính bỏ túi|19:30-21:00 - Ngủ sớm
+2026-12-22 09:00|🚨 THI (10:00): Xử lý ảnh - Phòng 501-A2|Tự luận (INT14123_CLC) - Nhắc trước 1 tiếng
+2026-12-22 15:00|[Nhập môn KHDL] Tổng hợp đề cương & phân loại dạng bài|15:00-17:30 - Khởi động môn cuối cùng
+2026-12-23 08:30|[Nhập môn KHDL] Ôn CRISP-DM & làm sạch dữ liệu|08:30-11:30 - Missing, outliers, Min-Max, Z-score
+2026-12-23 14:00|[Nhập môn KHDL] Ôn Thống kê mô tả, tương quan & biểu đồ|14:00-17:30 - Pearson, Spearman, Boxplot, Heatmap
+2026-12-24 08:30|[Nhập môn KHDL] Ôn Hồi quy, Cây quyết định, KNN, K-Means, Apriori|08:30-11:30 - Các mô hình phân tích dữ liệu
+2026-12-24 14:00|[Nhập môn KHDL] Luyện tính tay ID3, K-Means, Apriori|14:00-17:30 - Entropy/IG, Support/Confidence/Lift
+2026-12-25 08:30|[Nhập môn KHDL] Ôn Đánh giá mô hình (Confusion Matrix, F1, ROC)|08:30-11:30 - Cross-Validation, Bias-Variance
+2026-12-25 14:00|[Nhập môn KHDL] Giải 3 đề tự luận năm trước & case study|14:00-17:30 - Rèn phân tích tình huống thực tế
+2026-12-26 08:30|[Nhập môn KHDL] Làm 2 đề thi thử bấm giờ chuẩn|08:30-11:30 - Hoàn thiện khung trả lời mẫu
+2026-12-26 14:00|[Nhập môn KHDL] Hệ thống công thức & sơ đồ tư duy|14:00-17:00 - Tối nghỉ ngơi thư giãn
+2026-12-27 08:30|[Nhập môn KHDL] Đọc lướt công thức Confusion Matrix / Apriori|08:30-10:30 - Ăn trưa nhẹ trước giờ thi
+2026-12-27 12:30|🚨 THI (13:30): Nhập môn KHDL - Phòng 301-A2|Tự luận (INT14120_CLC) - Về đích 7/7 môn!
