@@ -59,15 +59,19 @@ def main():
     print(f"Da doc thanh cong {len(events)} su kien tu file .ics.")
 
     now_vn = datetime.now(VN_TZ)
-    current_week = now_vn.isocalendar()[:2]  # (Năm, Số tuần tính từ Thứ Hai -> Chủ Nhật)
+    # Cửa sổ: 00:00 ngày mai -> 7 ngày sau (không tính mốc cuối)
+    window_start = (now_vn + timedelta(days=1)).replace(
+        hour=0, minute=0, second=0, microsecond=0
+    )
+    window_end = window_start + timedelta(days=7)
     alarm_lines = []
 
     for ev in sorted(events, key=lambda x: x["match_vn"]):
         match_vn = ev["match_vn"]
         alarm_vn = match_vn - timedelta(minutes=ALARM_BEFORE_MINUTES)
 
-        # Bỏ qua trận đã qua và chỉ lấy các báo thức thuộc tuần hiện tại (Thứ 2 - Chủ Nhật)
-        if alarm_vn <= now_vn or alarm_vn.isocalendar()[:2] != current_week:
+        # Chỉ lấy báo thức nằm trong cửa sổ 7 ngày tính từ ngày mai
+        if not (window_start <= alarm_vn < window_end):
             continue
 
         hh_mm = alarm_vn.strftime("%H:%M")
