@@ -2,7 +2,8 @@ name: Crawl MU Fixtures
 
 on:
   schedule:
-    - cron: "0 23 * * 0" # 06:00 sáng Thứ Hai hàng tuần (giờ VN)
+    - cron: "0 22 8 12 *"   # TEST: 05:00 sáng 09/12 giờ VN (22:00 UTC ngày 08/12)
+    # - cron: "7 23 * * 0"  # Bản chính: ~06:07 sáng Thứ Hai hàng tuần (giờ VN)
   workflow_dispatch:
 
 permissions:
@@ -23,12 +24,18 @@ jobs:
       - name: Run crawler
         run: python crawl.py
 
+      - name: Show result
+        run: cat alarms.txt
+
       - name: Commit and push results
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add alarms.txt
           if [[ -n $(git status --porcelain) ]]; then
-            git commit -m "Update MU weekly alarms"
+            git commit -m "Update MU alarms"
+            git pull --rebase
             git push
+          else
+            echo "alarms.txt khong doi, bo qua commit"
           fi
